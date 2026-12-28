@@ -84,3 +84,7 @@ This project is free and open source. If it is useful, voluntary support is appr
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+## Automated checks
+
+GitHub Actions checks the skill metadata, required documentation files, and relative README links on relevant pushes and pull requests.
