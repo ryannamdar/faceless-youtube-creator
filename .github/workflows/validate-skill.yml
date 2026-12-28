@@ -43,7 +43,7 @@ jobs:
 
           if skill_path.is_file():
               content = skill_path.read_text(encoding="utf-8")
-              if not content.startswith("---\\n"):
+              if not content.startswith("---\n"):
                   errors.append("SKILL.md must start with YAML frontmatter.")
               else:
                   parts = content.split("---", 2)
@@ -51,8 +51,8 @@ jobs:
                       errors.append("SKILL.md frontmatter is not closed.")
                   else:
                       frontmatter = parts[1]
-                      name_match = re.search(r"^name:\\s*([a-z0-9]+(?:-[a-z0-9]+)*)\\s*$", frontmatter, re.M)
-                      description_match = re.search(r"^description:\\s*(.+)$", frontmatter, re.M)
+                      name_match = re.search(r"^name:\s*([a-z0-9]+(?:-[a-z0-9]+)*)\s*$", frontmatter, re.M)
+                      description_match = re.search(r"^description:\s*(.+)$", frontmatter, re.M)
                       expected_name = Path.cwd().name
                       if not name_match:
                           errors.append("Frontmatter name must be lowercase kebab-case.")
@@ -65,9 +65,9 @@ jobs:
 
           if readme_path.is_file():
               readme = readme_path.read_text(encoding="utf-8")
-              if not re.search(r"^#\\s+.+", readme, re.M):
+              if not re.search(r"^#\s+.+", readme, re.M):
                   errors.append("README.md must include a top-level heading.")
-              for target in re.findall(r"\\[[^]]+\\]\\(([^)]+)\\)", readme):
+              for target in re.findall(r"\[[^]]+\]\(([^)]+)\)", readme):
                   target = target.strip()
                   if not target or target.startswith(("http://", "https://", "mailto:", "#")):
                       continue
